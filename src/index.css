@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Renaissance Elegant Theme */
+    --background: 0 0% 100%;
+    --foreground: 225 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 50% 15%;
+
+    /* Royal Blue Primary */
+    --primary: 225 100% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft Silver Secondary */
+    --secondary: 220 14% 91%;
+    --secondary-foreground: 225 50% 15%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 220 14% 91%;
+    --accent-foreground: 225 100% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 225 100% 30%;
+
+    --radius: 0.5rem;
+
+    /* Custom Renaissance Colors */
+    --royal-blue: 225 100% 30%;
+    --royal-blue-dark: 225 100% 22%;
+    --royal-blue-light: 225 80% 45%;
+    --silver: 220 14% 91%;
+    --silver-dark: 220 14% 85%;
+    --gold-accent: 45 80% 55%;
+    --cream: 45 30% 97%;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-elegant: 0 4px 20px -2px hsla(225, 100%, 30%, 0.08);
+    --shadow-card: 0 8px 30px -4px hsla(225, 100%, 30%, 0.12);
+    --shadow-hover: 0 12px 40px -6px hsla(225, 100%, 30%, 0.18);
+
+    /* Sidebar defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 225 50% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 225 50% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 225 50% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 225 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 30% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 225 30% 18%;
+    --muted-foreground: 220 14% 65%;
+
+    --accent: 225 30% 20%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 225 30% 20%;
+    --input: 225 30% 20%;
+    --ring: 225 80% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Elegant Button Variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-3 font-medium tracking-wide;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:shadow-lg hover:-translate-y-0.5;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-8 py-3 font-medium tracking-wide;
+    @apply transition-all duration-300 ease-out bg-transparent;
+    @apply hover:bg-primary hover:text-primary-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-hero {
+    @apply border-2 border-white text-white px-8 py-3 font-medium tracking-wide;
+    @apply transition-all duration-300 ease-out bg-white/10 backdrop-blur-sm;
+    @apply hover:bg-white hover:text-primary;
+    @apply focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary;
+  }
+
+  .btn-hero-solid {
+    @apply bg-white text-primary px-8 py-3 font-medium tracking-wide;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:bg-white/90 hover:shadow-xl hover:-translate-y-0.5;
+    @apply focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary;
+  }
+
+  /* Elegant Card */
+  .card-elegant {
+    @apply bg-card rounded-lg overflow-hidden;
+    box-shadow: var(--shadow-card);
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .card-elegant:hover {
+    box-shadow: var(--shadow-hover);
+    @apply -translate-y-2;
+  }
+
+  /* Section Styling */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Decorative Elements */
+  .divider-elegant {
+    @apply w-20 h-1 bg-primary mx-auto;
+  }
+
+  .divider-gold {
+    @apply w-16 h-0.5 mx-auto;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold-accent)), transparent);
+  }
+
+  /* Text Styles */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .heading-display {
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight;
+    font-family: var(--font-heading);
+  }
+
+  .heading-section {
+    @apply text-3xl md:text-4xl font-semibold;
+    font-family: var(--font-heading);
+  }
+
+  .subheading {
+    @apply text-lg md:text-xl text-muted-foreground font-light leading-relaxed;
+  }
+}
+
+@layer utilities {
+  /* Fade In Animation */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-delay-1 {
+    animation: fadeInUp 0.8s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay-2 {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in-delay-3 {
+    animation: fadeInUp 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Overlay Gradient */
+  .overlay-royal {
+    background: linear-gradient(
+      135deg,
+      hsla(225, 100%, 20%, 0.438) 0%,
+      hsla(225, 100%, 30%, 0.493) 50%,
+      hsla(225, 78%, 21%, 0.397) 100%
+    );
+  }
+
+  /* Hover underline effect */
+  .hover-underline {
+    position: relative;
+  }
+
+  .hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: hsl(var(--primary));
+    transition: width 0.3s ease-out;
+  }
+
+  .hover-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Glass effect */
+  .glass-white {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+  }
+}
